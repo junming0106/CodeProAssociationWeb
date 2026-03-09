@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}證書查詢 — 台灣兒童資訊教育協會{% endblock %}
+
+{% block meta_description %}線上查詢與驗證由台灣兒童資訊教育協會正式核發之相關證書，包含大獅盃程式競賽獎狀與師資培訓結業證書等，保障您的學習認證權益。{% endblock %}
+
+{% block og_title %}證書查詢 — 台灣兒童資訊教育協會{% endblock %}
+{% block og_description %}線上查詢與驗證由台灣兒童資訊教育協會正式核發之相關證書，包含大獅盃程式競賽獎狀與師資培訓結業證書等，保障您的學習認證權益。{% endblock %}
+
+{% block content %}
+
+<div class="cpro-page-header">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <h1 class="cpro-page-header__title">
+            <span class="material-icons-round" style="font-size:2.5rem;vertical-align:middle;color:var(--sky);">verified</span>
+            證書查詢
+        </h1>
+        <p class="cpro-page-header__desc">輸入證書查詢碼，驗證證書是否為本協會正式核發之有效證書</p>
+    </div>
+</div>
+
+<section class="cpro-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <!-- Search Form -->
+                <div class="cpro-card anim-fade-up" style="padding:40px 36px;">
+                    <form method="GET" action="{% url 'website:certificate' %}" class="cpro-form">
+                        <label for="certificate-id-input" style="font-weight:700;font-size:1rem;margin-bottom:8px;display:block;">
+                            <span class="material-icons-round" style="vertical-align:middle;color:var(--sky);margin-right:4px;">search</span>
+                            證書查詢碼
+                        </label>
+                        {{ form.certificate_id }}
+                        <button type="submit" class="cpro-btn cpro-btn--primary mt-3" style="width:100%;justify-content:center;">
+                            <span class="material-icons-round">manage_search</span>
+                            查詢證書
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Result -->
+                {% if searched %}
+                <div id="cert-result-section" class="mt-5 anim-fade-up anim-delay-1">
+                    {% if certificate %}
+                    <!-- 驗證成功 -->
+                    <div class="cpro-cert-result">
+                        <div class="cpro-cert-result__header">
+                            <div>
+                                <div class="cpro-cert-result__kicker">驗證結果</div>
+                                <h3 class="cpro-cert-result__title">此證書已通過本協會驗證</h3>
+                                <p class="cpro-cert-result__desc">以下為系統登錄之證書資料，供查核與留存。</p>
+                            </div>
+                            <div class="cpro-cert-result__status">
+                                <span class="cpro-cert-badge {% if certificate.status == 'active' %}cpro-cert-badge--active{% elif certificate.status == 'expired' %}cpro-cert-badge--expired{% else %}cpro-cert-badge--revoked{% endif %}">
+                                    <span class="material-icons-round" style="font-size:16px;">{% if certificate.status == 'active' %}verified{% elif certificate.status == 'expired' %}timer_off{% else %}block{% endif %}</span>
+                                    {{ certificate.get_status_display }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="{% if certificate.certificate_image %}col-lg-6 pr-lg-4{% else %}col-12{% endif %}">
+                                <!-- 個人資訊 -->
+                                <h5 class="cpro-cert-section-title">
+                                    持有人資料
+                                </h5>
+                                <table class="table table-borderless cpro-cert-table">
+                                    <tr><td class="cpro-cert-table__label">持有人姓名</td><td>{{ certificate.holder_name }}</td></tr>
+                                    <tr><td class="cpro-cert-table__label">身份別</td><td>{{ certificate.get_identity_type_display }}</td></tr>
+                                </table>
+
+                                <!-- 證書資訊 -->
+                                <h5 class="cpro-cert-section-title cpro-cert-section-title--spaced">
+                                    證書資料
+                                </h5>
+                                <table class="table table-borderless cpro-cert-table cpro-cert-table--compact">
+                                    <tr><td class="cpro-cert-table__label">證書名稱</td><td>{{ certificate.certificate_name }}</td></tr>
+                                    <tr><td class="cpro-cert-table__label">證書號</td><td>{{ certificate.certificate_id }}</td></tr>
+                                    <tr><td class="cpro-cert-table__label">核發單位</td><td>{{ certificate.issuer }}</td></tr>
+                                    {% if certificate.organization %}
+                                    <tr><td class="cpro-cert-table__label">所屬機構</td><td>{{ certificate.organization }}</td></tr>
+                                    {% endif %}
+                                    <tr><td class="cpro-cert-table__label">發證日期</td><td>{{ certificate.issue_date|date:"Y 年 m 月 d 日" }}</td></tr>
+                                    <tr><td class="cpro-cert-table__label">生效日期</td><td>{{ certificate.effective_date|date:"Y 年 m 月 d 日" }}</td></tr>
+                                    {% if certificate.expiry_date %}
+                                    <tr><td class="cpro-cert-table__label">到期日期</td><td>{{ certificate.expiry_date|date:"Y 年 m 月 d 日" }}</td></tr>
+                                    {% endif %}
+                                </table>
+                            </div>
+
+                            {% if certificate.certificate_image %}
+                            <div class="col-lg-6 mt-4 mt-lg-0 pl-lg-4" style="border-left: 1px solid rgba(0,0,0,0.05);">
+                                <!-- 證書圖片 -->
+                                <h5 class="cpro-cert-section-title">
+                                    證書影像
+                                </h5>
+                                <a href="{{ certificate.certificate_image.url }}" target="_blank" title="點擊檢視大圖" style="display:block;transition:transform 0.3s;max-width:100%;" class="hover-lift">
+                                    <img src="{{ certificate.certificate_image.url }}" alt="證書" style="width:100%;border-radius:var(--radius-md);border:1px solid rgba(27, 27, 27, 0.12);box-shadow:var(--shadow-sm);">
+                                </a>
+                                <div class="text-center mt-2">
+                                    <small style="color:var(--ink-light);">點擊圖片可檢視原圖</small>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% else %}
+                    <!-- 驗證失敗 -->
+                    <div class="cpro-cert-result cpro-cert-result--invalid text-center">
+                        <span class="material-icons-round" style="font-size:48px;color:var(--coral);">cancel</span>
+                        <h3 style="font-weight:800;color:var(--coral);margin-top:8px;">查無此證書</h3>
+                        <p style="color:var(--ink-light);margin-top:8px;">您輸入的證書查詢碼不存在或已無效，請確認後重試。</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Auto-scroll Script -->
+                <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        const resultSection = document.getElementById("cert-result-section");
+                        if (resultSection) {
+                            // Ensure the animation class is triggered if it's already in view or scrolled to
+                            resultSection.classList.add('in-view');
+                            
+                            // Scroll to the result block with a little offset for the navbar
+                            setTimeout(() => {
+                                const y = resultSection.getBoundingClientRect().top + window.scrollY - 120;
+                                window.scrollTo({top: y, behavior: 'smooth'});
+                            }, 100);
+                        }
+                    });
+                </script>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

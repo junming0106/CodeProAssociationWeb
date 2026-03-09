@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}活動專區 — 台灣兒童資訊教育協會{% endblock %}
+
+{% block content %}
+
+<div class="cpro-page-header">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <h1 class="cpro-page-header__title">活動專區</h1>
+        <p class="cpro-page-header__desc">探索我們精心策劃的教育活動與競賽</p>
+    </div>
+</div>
+
+<section class="cpro-section">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <!-- Filter Tabs -->
+        <div class="text-center mb-5 anim-fade-up">
+            <a href="{% url 'website:events' %}" class="cpro-btn {% if not request.GET.type %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">全部</a>
+            <a href="{% url 'website:events' %}?type=training" class="cpro-btn {% if request.GET.type == 'training' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">師資培訓</a>
+            <a href="{% url 'website:events' %}?type=lion_cup" class="cpro-btn {% if request.GET.type == 'lion_cup' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">大獅盃</a>
+            <a href="{% url 'website:events' %}?type=seminar" class="cpro-btn {% if request.GET.type == 'seminar' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">教學研討會</a>
+        </div>
+
+        <div class="row">
+            {% for event in events %}
+            <div class="col-md-6 col-lg-4 mb-4 anim-fade-up anim-delay-{{ forloop.counter|add:0 }}">
+                <a href="{% url 'website:event_detail' event.pk %}" style="text-decoration:none;color:inherit;">
+                    <div class="cpro-card-row hover-lift">
+                        {% if event.image %}
+                            <img src="{{ event.image.url }}" alt="{{ event.title }}" class="cpro-card-row__img">
+                        {% else %}
+                            <img src="https://picsum.photos/seed/ev-{{ event.pk }}/600/300" alt="{{ event.title }}" class="cpro-card-row__img">
+                        {% endif %}
+                        <div class="cpro-card-row__body">
+                            <div class="d-flex align-items-center mb-2" style="gap:8px;">
+                                <span class="cpro-tag {% if event.event_type %}cpro-tag--{{ event.event_type.color }}{% else %}cpro-tag--mint{% endif %}">
+                                    {{ event.event_type.name|default:"未分類" }}
+                                </span>
+                                <span class="cpro-tag {% if event.status == 'upcoming' %}cpro-tag--coral{% elif event.status == 'ongoing' %}cpro-tag--mint{% else %}cpro-tag--lavender{% endif %}">
+                                    {{ event.get_status_display }}
+                                </span>
+                            </div>
+                            <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">{{ event.title }}</h4>
+                            <p class="cpro-card-row__date">
+                                <span class="material-icons-round" style="font-size:15px;vertical-align:middle;">calendar_today</span>
+                                {{ event.date_start|date:"Y/m/d" }}{% if event.date_end %} – {{ event.date_end|date:"Y/m/d" }}{% endif %}
+                            </p>
+                            {% if event.location %}
+                            <p class="cpro-card-row__date">
+                                <span class="material-icons-round" style="font-size:15px;vertical-align:middle;">location_on</span>
+                                {{ event.location }}
+                            </p>
+                            {% endif %}
+                            <p class="cpro-card__text mt-2">{{ event.summary|truncatewords:25 }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <span class="material-icons-round" style="font-size:48px;color:var(--sky-light);">event_busy</span>
+                <p style="color:var(--ink-light);margin-top:12px;">目前沒有活動，敬請期待！</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

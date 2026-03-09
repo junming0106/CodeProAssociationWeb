@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}聯絡我們 — 台灣兒童資訊教育協會{% endblock %}
+
+{% block extra_css %}
+<style>
+.cpro-contact-shell {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+}
+.cpro-contact-shell::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(255, 209, 102, 0.2), transparent 70%);
+    z-index: 1;
+}
+.cpro-contact-form {
+    position: relative;
+    z-index: 2;
+    border-radius: var(--radius-xl);
+    border-top-right-radius: 0;
+    padding: 60px 56px;
+    background: var(--light);
+}
+.cpro-contact-info {
+    position: relative;
+    width: 100%;
+    height: auto;
+    z-index: 3;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+.cpro-contact-info__shape {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    padding: 34px 30px;
+    background: var(--sun);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.cpro-contact-info__content {
+    width: 100%;
+    color: var(--white);
+}
+.cpro-contact-info__content h4 {
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+}
+.cpro-contact-info__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.cpro-contact-info__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+}
+.cpro-contact-info__list a {
+    color: var(--white);
+}
+.cpro-contact-info__list a:hover {
+    color: var(--coral);
+}
+.cpro-contact-info__icon {
+    font-size: 20px;
+    margin-top: 2px;
+    color: rgba(27, 27, 27, 0.75);
+}
+@media (max-width: 1199px) {
+    .cpro-contact-shell {
+        grid-template-columns: minmax(0, 1fr) 280px;
+    }
+    .cpro-contact-form {
+        padding: 56px 40px;
+    }
+    .cpro-contact-info__shape {
+        min-height: 320px;
+    }
+}
+@media (max-width: 991px) {
+    .cpro-contact-shell {
+        grid-template-columns: 1fr;
+    }
+    .cpro-contact-form {
+        padding: 48px 32px 28px;
+    }
+    .cpro-contact-info {
+        padding: 0 32px 40px;
+    }
+    .cpro-contact-info__shape {
+        min-height: 240px;
+        border-radius: var(--radius-lg);
+        border-top-left-radius: var(--radius-lg);
+        border-bottom-left-radius: var(--radius-lg);
+    }
+}
+@media (max-width: 575px) {
+    .cpro-contact-form {
+        padding: 40px 22px 24px;
+    }
+    .cpro-contact-info {
+        padding: 0 22px 32px;
+    }
+    .cpro-contact-info__shape {
+        padding: 28px 22px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="cpro-page-header">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <h1 class="cpro-page-header__title">聯絡我們</h1>
+        <p class="cpro-page-header__desc">歡迎來信洽談合作或對協會有任何疑問</p>
+    </div>
+</div>
+
+<section class="cpro-section">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1 anim-fade-up">
+                <div class="cpro-contact-shell">
+                    <div class="cpro-contact-form">
+                        <h3 style="font-weight:700;margin-bottom:20px;">
+                            <span class="material-icons-round" style="vertical-align:middle;color:var(--sky);margin-right:4px;">edit</span>
+                            傳送訊息
+                        </h3>
+
+                        {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert" style="background:var(--mint-light);color:var(--mint-dark);border:none;border-radius:var(--radius-sm);font-weight:600;">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+
+                        <form method="POST" action="{% url 'website:contact' %}" class="cpro-form">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="id_name" style="font-weight:600;">姓名 <span style="color:var(--coral);">*</span></label>
+                                {{ form.name }}
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="id_email" style="font-weight:600;">Email <span style="color:var(--coral);">*</span></label>
+                                    {{ form.email }}
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="id_phone" style="font-weight:600;">電話</label>
+                                    {{ form.phone }}
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="id_subject" style="font-weight:600;">主旨 <span style="color:var(--coral);">*</span></label>
+                                {{ form.subject }}
+                            </div>
+                            <div class="form-group">
+                                <label for="id_message" style="font-weight:600;">訊息內容 <span style="color:var(--coral);">*</span></label>
+                                {{ form.message }}
+                            </div>
+
+                            {% if form.errors %}
+                            <div class="alert" style="background:rgba(255,111,97,0.1);color:var(--coral-dark);border:none;border-radius:var(--radius-sm);font-size:0.9rem;">
+                                <span class="material-icons-round" style="vertical-align:middle;margin-right:4px;font-size:18px;">error</span>
+                                請確認所有必填欄位已正確填寫。
+                            </div>
+                            {% endif %}
+
+                            <button type="submit" class="cpro-btn cpro-btn--primary mt-2" style="width:100%;justify-content:center;">
+                                <span class="material-icons-round">send</span>
+                                送出訊息
+                            </button>
+                        </form>
+                    </div>
+
+                    <aside class="cpro-contact-info" aria-label="聯絡資訊">
+                        <div class="cpro-contact-info__shape">
+                            <div class="cpro-contact-info__content">
+                                <h4>聯絡資訊</h4>
+                                <ul class="cpro-contact-info__list">
+                                    {% if site.email %}
+                                    <li>
+                                        <span class="material-icons-round cpro-contact-info__icon">mail</span>
+                                        <div>
+                                            <strong>Email</strong><br>
+                                            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                                        </div>
+                                    </li>
+                                    {% endif %}
+                                    {% if site.phone %}
+                                    <li>
+                                        <span class="material-icons-round cpro-contact-info__icon">phone</span>
+                                        <div>
+                                            <strong>電話</strong><br>
+                                            {{ site.phone }}
+                                        </div>
+                                    </li>
+                                    {% endif %}
+                                    {% if site.address %}
+                                    <li>
+                                        <span class="material-icons-round cpro-contact-info__icon">location_on</span>
+                                        <div>
+                                            <strong>地址</strong><br>
+                                            {{ site.address }}
+                                        </div>
+                                    </li>
+                                    {% endif %}
+                                </ul>
+
+                                {% if not site.email and not site.phone and not site.address %}
+                                <ul class="cpro-contact-info__list">
+                                    <li>
+                                        <span class="material-icons-round cpro-contact-info__icon">mail</span>
+                                        <div>
+                                            <strong>Email</strong><br>
+                                            <a href="mailto:info@codepro.org.tw">info@codepro.org.tw</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="material-icons-round cpro-contact-info__icon">phone</span>
+                                        <div>
+                                            <strong>電話</strong><br>
+                                            (02) 1234-5678
+                                        </div>
+                                    </li>
+                                </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

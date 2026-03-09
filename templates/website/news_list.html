@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}最新消息 — 台灣兒童資訊教育協會{% endblock %}
+
+{% block content %}
+
+<div class="cpro-page-header">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <h1 class="cpro-page-header__title">最新消息</h1>
+        <p class="cpro-page-header__desc">協會最新公告、活動報導與專欄分享</p>
+    </div>
+</div>
+
+<section class="cpro-section">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <!-- Filter Tabs -->
+        <div class="text-center mb-5 anim-fade-up">
+            <a href="{% url 'website:news_list' %}" class="cpro-btn {% if not request.GET.category %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">全部</a>
+            <a href="{% url 'website:news_list' %}?category=announcement" class="cpro-btn {% if request.GET.category == 'announcement' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">公告</a>
+            <a href="{% url 'website:news_list' %}?category=activity" class="cpro-btn {% if request.GET.category == 'activity' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">活動</a>
+            <a href="{% url 'website:news_list' %}?category=media" class="cpro-btn {% if request.GET.category == 'media' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">媒體報導</a>
+            <a href="{% url 'website:news_list' %}?category=teacher" class="cpro-btn {% if request.GET.category == 'teacher' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">師資專欄</a>
+            <a href="{% url 'website:news_list' %}?category=other" class="cpro-btn {% if request.GET.category == 'other' %}cpro-btn--primary{% else %}cpro-btn--secondary{% endif %}" style="margin:4px;padding:8px 20px;font-size:0.9rem;">其他</a>
+        </div>
+
+        <div class="row">
+            {% for news in news_list %}
+            <div class="col-md-6 col-lg-4 mb-4 anim-fade-up anim-delay-{{ forloop.counter|add:0 }}">
+                <a href="{% url 'website:news_detail' news.pk %}" style="text-decoration:none;color:inherit;">
+                    <div class="cpro-card-row hover-lift">
+                        {% if news.image %}
+                            <img src="{{ news.image.url }}" alt="{{ news.title }}" class="cpro-card-row__img">
+                        {% else %}
+                            <img src="https://picsum.photos/seed/n-{{ news.pk }}/600/300" alt="{{ news.title }}" class="cpro-card-row__img">
+                        {% endif %}
+                        <div class="cpro-card-row__body">
+                            <span class="cpro-tag {% if news.category == 'announcement' %}cpro-tag--coral{% elif news.category == 'activity' %}cpro-tag--sky{% elif news.category == 'teacher' %}cpro-tag--lavender{% else %}cpro-tag--mint{% endif %} mb-2">
+                                {{ news.get_category_display }}
+                            </span>
+                            <h4 style="font-size:1.1rem;font-weight:700;margin:8px 0 4px;">{{ news.title }}</h4>
+                            <p class="cpro-card-row__date">
+                                <span class="material-icons-round" style="font-size:15px;vertical-align:middle;">schedule</span>
+                                {{ news.published_at|date:"Y/m/d" }}
+                            </p>
+                            <p class="cpro-card__text mt-2">{{ news.summary|truncatewords:25 }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <span class="material-icons-round" style="font-size:48px;color:var(--sky-light);">article</span>
+                <p style="color:var(--ink-light);margin-top:12px;">目前沒有消息，敬請期待！</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

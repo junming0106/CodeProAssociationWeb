@@ -1,0 +1,47 @@
+{% load static %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top cpro-navbar" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand cpro-brand" href="{% url 'website:index' %}">
+            {% if site.logo %}
+            <img src="{{ site.logo.url }}" alt="{{ site.name }}" class="brand-icon">
+            {% else %}
+            <span class="brand-icon material-icons-round">school</span>
+            {% endif %}
+            <span class="brand-text"> 台灣兒童資訊教育協會</span>
+        </a>
+        <button class="navbar-toggler cpro-toggler" type="button" data-toggle="collapse" data-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'website:index' %}">首頁</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'website:about' %}">關於協會</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'website:news_list' %}">最新消息</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navEvents" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">活動專區</a>
+                    <div class="dropdown-menu cpro-dropdown" aria-labelledby="navEvents">
+                        <div class="dropdown-shape"></div>
+                        <a class="dropdown-item" href="{% url 'website:events' %}">所有活動</a>
+                        <a class="dropdown-item" href="{% url 'website:events' %}?type=training">師資培訓</a>
+                        <a class="dropdown-item" href="{% url 'website:lion_cup_landing' %}">大獅盃</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'website:certificate' %}">證書查詢</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link cpro-nav-cta" href="{% url 'website:contact' %}">聯絡我們</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

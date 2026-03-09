@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ news.title }} — 台灣兒童資訊教育協會{% endblock %}
+
+{% block content %}
+
+<div class="cpro-page-header">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <span class="cpro-tag {% if news.category == 'announcement' %}cpro-tag--coral{% elif news.category == 'activity' %}cpro-tag--sky{% elif news.category == 'teacher' %}cpro-tag--lavender{% else %}cpro-tag--mint{% endif %} mb-3">
+            {{ news.get_category_display }}
+        </span>
+        <h1 class="cpro-page-header__title">{{ news.title }}</h1>
+        <p class="cpro-page-header__desc">
+            <span class="material-icons-round" style="font-size:18px;vertical-align:middle;">schedule</span>
+            {{ news.published_at|date:"Y 年 m 月 d 日" }}
+        </p>
+    </div>
+</div>
+
+<section class="cpro-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 anim-fade-up">
+                {% if news.image %}
+                <img src="{{ news.image.url }}" alt="{{ news.title }}" class="cpro-about-img mb-4" style="width:100%;max-height:400px;object-fit:cover;">
+                {% endif %}
+
+                <div style="font-size:1.05rem;line-height:1.9;color:var(--ink-light);">
+                    {{ news.content|linebreaksbr }}
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="{% url 'website:news_list' %}" class="cpro-btn cpro-btn--secondary">
+                        <span class="material-icons-round">arrow_back</span>
+                        返回消息列表
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

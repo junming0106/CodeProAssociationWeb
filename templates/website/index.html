@@ -1,0 +1,429 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}台灣兒童資訊教育協會 — 用程式點亮孩子的未來{% endblock %}
+
+{% block meta_description %}
+    {% if hero %}{{ hero.subtitle }}{% else %}推動兒童資訊教育，連結學校與產業資源，讓每個孩子都有機會學習程式。{% endif %}
+{% endblock %}
+
+{% block og_title %}{% if hero %}{{ hero.title }}{% else %}台灣兒童資訊教育協會 — 用程式點亮孩子的未來{% endif %}{% endblock %}
+{% block og_description %}{% if hero %}{{ hero.subtitle }}{% else %}推動兒童資訊教育，連結學校與產業資源，讓每個孩子都有機會學習程式。{% endif %}{% endblock %}
+
+{% block og_image %}
+    {% if hero and hero.background_image %}
+        {{ request.scheme }}://{{ request.get_host }}{{ hero.background_image.url }}
+    {% else %}
+        {{ block.super }}
+    {% endif %}
+{% endblock %}
+{% block content %}
+
+<!-- ======== Hero ======== -->
+<section class="cpro-hero" id="hero">
+    <!-- Geometric accents (not circles) -->
+    <div class="hero-accent hero-accent--triangle"></div>
+    <div class="hero-accent hero-accent--bar"></div>
+    <div class="hero-accent hero-accent--cross">✦</div>
+    <div class="hero-accent hero-accent--dots">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-2 order-lg-1">
+                <div class="cpro-hero__content">
+                    <h1 class="cpro-hero__title">
+                        {% if hero %}{{ hero.title }}{% else %}用程式<br><span class="cpro-highlight">點亮孩子的未來</span>{% endif %}
+                    </h1>
+                    <p class="cpro-hero__subtitle">
+                        {% if hero %}{{ hero.subtitle }}{% else %}推動兒童資訊教育，連結學校與產業資源，讓每個孩子都有機會學習程式。{% endif %}
+                    </p>
+                    <div class="cpro-hero__cta">
+                        <a href="{% if hero %}{{ hero.cta_primary_url }}{% else %}/about/{% endif %}" class="cpro-btn cpro-btn--sun">
+                            {% if hero %}{{ hero.cta_primary_text }}{% else %}了解協會{% endif %}
+                            <span class="material-icons-round" style="font-size:18px;">arrow_forward</span>
+                        </a>
+                        <a href="{% if hero %}{{ hero.cta_secondary_url }}{% else %}/events/{% endif %}" class="cpro-btn cpro-btn--secondary">
+                            {% if hero %}{{ hero.cta_secondary_text }}{% else %}查看活動{% endif %}
+                            <span class="material-icons-round" style="font-size:18px;">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center order-1 order-lg-2 mb-4 mb-lg-0">
+                <div class="cpro-hero__img-wrapper">
+                    {% if hero and hero.background_image %}
+                        <img src="{{ hero.background_image.url }}" alt="CodePro 協會" class="cpro-hero__img">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&h=550&fit=crop" alt="學生們快樂的學習程式" class="cpro-hero__img">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Wave: Hero → 我們是誰 -->
+<div style="position:relative;margin-top:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,20 1440,30 L1440,60 L0,60 Z" fill="#F5F5F0"/>
+    </svg>
+</div>
+
+<!-- ======== 我們是誰 ======== -->
+<section class="cpro-section cpro-section--alt" id="who-we-are">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 anim-fade-left">
+                <h2 class="cpro-section__title">
+                    <span class="cpro-highlight">我們是誰</span>
+                </h2>
+                <p class="cpro-section__subtitle">台灣兒童資訊教育協會</p>
+                <p style="font-size:1.05rem;line-height:1.9;color:var(--ink-light);">
+                    {% if about %}{{ about.summary }}{% else %}
+                    我們致力於推動兒童程式教育，透過師資培訓與多元活動，讓每個孩子都有機會接觸程式的世界。結合學校與產業資源，打造完整的資訊教育生態系統。
+                    {% endif %}
+                </p>
+                <a href="{% url 'website:about' %}" class="cpro-pill-link mt-3">
+                    了解更多
+                    <span class="material-icons-round" style="font-size:18px;">arrow_forward</span>
+                </a>
+            </div>
+            <div class="col-lg-6 text-center anim-fade-right anim-delay-2">
+                {% if about and about.image %}
+                    <img src="{{ about.image.url }}" alt="關於協會" class="cpro-about-img">
+                {% else %}
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=550&fit=crop" alt="學生們在教室中學習" class="cpro-about-img">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Wave: 我們是誰 → 願景使命 -->
+<div style="position:relative;margin-top:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 C240,50 480,5 720,25 C960,45 1200,10 1440,30 L1440,60 L0,60 Z" fill="#F5F5F0"/>
+    </svg>
+</div>
+
+<!-- ======== 願景 + 使命 ======== -->
+<section class="cpro-section" id="vision-mission" style="background:var(--off-white);">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="text-center mb-5 anim-fade-up">
+            <h2 class="cpro-section__title" style="display:inline-block;">
+                <span class="cpro-highlight">願景與使命</span>
+            </h2>
+            <p class="cpro-section__subtitle mx-auto" style="text-align:center;">以教育科技為核心，培養下一代的創造力</p>
+        </div>
+        <div class="cpro-vm-grid">
+            <!-- 卡片 1：願景 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">願景 Vision</h3>
+                    <p class="vm-grid-card__text">成為台灣兒童資訊教育的領航者，讓所有孩子都能透過程式探索無限可能。</p>
+                </div>
+            </div>
+            
+            <!-- 卡片 2：使命 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">使命 Mission</h3>
+                    <p class="vm-grid-card__text">建構完善體系，推動兒童資訊教育普及化，並主動縮短城鄉間的巨大數位落差。</p>
+                </div>
+            </div>
+
+            <!-- 卡片 3：核心價值 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">核心價值 Core</h3>
+                    <p class="vm-grid-card__text">我們強調啟發創造力與實做體驗，而非死背語法，激發孩子主動解決問題。</p>
+                </div>
+            </div>
+
+            <!-- 卡片 4：未來展望 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">未來展望 Future</h3>
+                    <p class="vm-grid-card__text">串連全台學校與科技相關產業，打造共學、共享的兒童程式交流開源社群。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Diagonal cut: 願景 → 服務 (color block transition) -->
+<div style="position:relative;margin-top:-1px;">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="display:block;width:100%;height:80px;" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,0 1440,60 1440,80 0,80" fill="#5BC0EB"/>
+    </svg>
+</div>
+
+<!-- ======== 服務項目 (Sky blue block) ======== -->
+<section class="cpro-section cpro-section--sky" id="services">
+    <div class="container">
+        <div class="text-center mb-5 anim-fade-up">
+            <h2 class="cpro-section__title" style="display:inline-block;">服務項目</h2>
+            <p class="cpro-section__subtitle mx-auto" style="text-align:center;color:rgba(255,255,255,0.85);">提供專業培訓與競賽平台</p>
+        </div>
+        <div class="row justify-content-center">
+            {% for service in services %}
+            <div class="col-md-6 mb-4 anim-fade-up anim-delay-{{ forloop.counter }}">
+                <div class="cpro-service-card">
+                    <div class="cpro-service-card__media">
+                        {% if service.image %}
+                            <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        {% else %}
+                            <img src="https://picsum.photos/seed/service-{{ service.pk|default:forloop.counter }}/640/360" alt="{{ service.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="cpro-service-card__body">
+                        <div class="row align-items-center">
+                            <div class="{% if service.stat_number %}col-md-7{% else %}col-12{% endif %}">
+                                <h3 class="cpro-service-card__title">{{ service.title }}</h3>
+                                <p class="cpro-service-card__text">{{ service.summary }}</p>
+                                {% if service.url %}
+                                <a href="{{ service.url }}" class="cpro-btn cpro-btn--secondary cpro-btn--sm">查看詳情</a>
+                                {% endif %}
+                            </div>
+                            {% if service.stat_number %}
+                            <div class="col-md-5">
+                                <div class="cpro-service-stat">
+                                    <div class="cpro-service-stat__number" data-count-to="{{ service.stat_number|cut:','}}" data-count-suffix="+">0</div>
+                                    <div class="cpro-service-stat__label">{{ service.stat_label }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-md-6 mb-4 anim-fade-left anim-delay-1">
+                <div class="cpro-service-card">
+                    <div class="cpro-service-card__media">
+                        <img src="https://picsum.photos/seed/service-fallback-1/640/360" alt="師資培訓">
+                    </div>
+                    <div class="cpro-service-card__body">
+                        <div class="row align-items-center">
+                            <div class="col-md-7">
+                                <h3 class="cpro-service-card__title">師資培訓</h3>
+                                <p class="cpro-service-card__text">嚴謹的師資培育流程，確保每位老師都具備專業教學能力。</p>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="cpro-service-stat">
+                                    <div class="cpro-service-stat__number" data-count-to="100" data-count-suffix="+">0</div>
+                                    <div class="cpro-service-stat__label">已培訓教師</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4 anim-fade-right anim-delay-2">
+                <div class="cpro-service-card">
+                    <div class="cpro-service-card__media">
+                        <img src="https://picsum.photos/seed/service-fallback-2/640/360" alt="大獅盃程式競賽">
+                    </div>
+                    <div class="cpro-service-card__body">
+                        <div class="row align-items-center">
+                            <div class="col-md-7">
+                                <h3 class="cpro-service-card__title">大獅盃程式競賽</h3>
+                                <p class="cpro-service-card__text">全國性兒童程式競賽，激發孩子的創造力與邏輯思維。</p>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="cpro-service-stat">
+                                    <div class="cpro-service-stat__number" data-count-to="200" data-count-suffix="+">0</div>
+                                    <div class="cpro-service-stat__label">參賽人數</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Wave: 服務 → 活動 -->
+<div style="position:relative;margin-top:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 C480,50 960,10 1440,40 L1440,60 L0,60 Z" fill="#FFFFFF"/>
+    </svg>
+    <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:#5BC0EB;z-index:-1;"></div>
+</div>
+
+<!-- ======== 近期活動 ======== -->
+<section class="cpro-section cpro-section--alt" id="events">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="text-center mb-5 anim-fade-up">
+            <h2 class="cpro-section__title" style="display:inline-block;">
+                <span class="cpro-highlight">近期活動</span>
+            </h2>
+            <p class="cpro-section__subtitle mx-auto" style="text-align:center;">最新的活動與培訓資訊</p>
+        </div>
+        <div class="row">
+            {% for event in events %}
+            <div class="col-md-6 col-lg-4 mb-4 anim-fade-up anim-delay-{{ forloop.counter }}">
+                <a href="{% url 'website:event_detail' event.pk %}" style="text-decoration:none;color:inherit;">
+                    <div class="cpro-card-row hover-lift">
+                        {% if event.image %}
+                            <img src="{{ event.image.url }}" alt="{{ event.title }}" class="cpro-card-row__img">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&h=300&fit=crop" alt="{{ event.title }}" class="cpro-card-row__img">
+                        {% endif %}
+                        <div class="cpro-card-row__body">
+                            <span class="cpro-tag {% if event.event_type == 'lion_cup' %}cpro-tag--sun{% elif event.event_type == 'training' %}cpro-tag--sky{% else %}cpro-tag--mint{% endif %} mb-2">
+                                {{ event.get_event_type_display }}
+                            </span>
+                            <h4 style="font-size:1.1rem;font-weight:800;margin:8px 0 4px;">{{ event.title }}</h4>
+                            <p class="cpro-card-row__date">
+                                {{ event.date_start|date:"Y/m/d" }}
+                            </p>
+                            <p class="cpro-card__text" style="margin-top:6px;">{{ event.summary|truncatewords:20 }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center anim-fade-up">
+                <div style="padding:60px 20px;background:var(--off-white);border-radius:var(--radius-lg);">
+                    <p style="color:var(--ink-light);font-size:1.1rem;margin:0;">目前沒有活動，敬請期待！</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if events %}
+        <div class="text-center mt-3 anim-fade-up">
+            <a href="{% url 'website:events' %}" class="cpro-pill-link">
+                查看所有活動
+                <span class="material-icons-round" style="font-size:18px;">arrow_forward</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Wave: 活動 → 消息 -->
+<div style="position:relative;margin-top:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,10 720,50 1080,20 C1260,10 1380,35 1440,25 L1440,60 L0,60 Z" fill="#F5F5F0"/>
+    </svg>
+</div>
+
+<!-- ======== 最新消息 ======== -->
+<section class="cpro-section" id="news" style="background:var(--off-white);">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="text-center mb-5 anim-fade-up">
+            <h2 class="cpro-section__title" style="display:inline-block;">
+                <span class="cpro-highlight">最新消息</span>
+            </h2>
+            <p class="cpro-section__subtitle mx-auto" style="text-align:center;">協會最新公告與報導</p>
+        </div>
+        <div class="row">
+            {% for news in news_list %}
+            <div class="col-md-6 col-lg-4 mb-4 anim-fade-up anim-delay-{{ forloop.counter }}">
+                <a href="{% url 'website:news_detail' news.pk %}" style="text-decoration:none;color:inherit;">
+                    <div class="cpro-card-row hover-lift">
+                        {% if news.image %}
+                            <img src="{{ news.image.url }}" alt="{{ news.title }}" class="cpro-card-row__img">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=300&fit=crop" alt="{{ news.title }}" class="cpro-card-row__img">
+                        {% endif %}
+                        <div class="cpro-card-row__body">
+                            <span class="cpro-tag {% if news.category == 'announcement' %}cpro-tag--coral{% elif news.category == 'activity' %}cpro-tag--sky{% elif news.category == 'teacher' %}cpro-tag--lavender{% else %}cpro-tag--mint{% endif %} mb-2">
+                                {{ news.get_category_display }}
+                            </span>
+                            <h4 style="font-size:1.1rem;font-weight:800;margin:8px 0 4px;">{{ news.title }}</h4>
+                            <p class="cpro-card-row__date">
+                                {{ news.published_at|date:"Y/m/d" }}
+                            </p>
+                            <p class="cpro-card__text" style="margin-top:6px;">{{ news.summary|truncatewords:20 }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center anim-fade-up">
+                <div style="padding:60px 20px;background:var(--white);border-radius:var(--radius-lg);">
+                    <p style="color:var(--ink-light);font-size:1.1rem;margin:0;">目前沒有消息，敬請期待！</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if news_list %}
+        <div class="text-center mt-3 anim-fade-up">
+            <a href="{% url 'website:news_list' %}" class="cpro-pill-link">
+                查看所有消息
+                <span class="material-icons-round" style="font-size:18px;">arrow_forward</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Diagonal: 消息 → CTA -->
+<div style="position:relative;margin-top:-1px;">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="display:block;width:100%;height:80px;" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,60 1440,0 1440,80 0,80" fill="#5BC0EB"/>
+    </svg>
+</div>
+
+<!-- ======== 快速導覽 CTA ======== -->
+<section class="cpro-section cpro-cta-section" id="cta">
+    <div class="container">
+        <div class="text-center mb-5 anim-fade-up">
+            <h2 style="font-size:2.2rem;font-weight:900;color:var(--white);">立即行動</h2>
+            <p style="color:rgba(255,255,255,0.8);font-size:1.05rem;">與我們一起推動兒童資訊教育</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-4 anim-fade-up anim-delay-1">
+                <div class="cpro-cta-card">
+                    <h3 class="cpro-cta-card__title">加入協會</h3>
+                    <p class="cpro-cta-card__text">成為會員，共同推動兒童程式教育的發展</p>
+                    <a href="{% url 'website:contact' %}" class="cpro-btn cpro-btn--sun" style="font-size:0.88rem;padding:10px 22px;">
+                        立即加入
+                        <span class="material-icons-round" style="font-size:16px;">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 anim-fade-up anim-delay-2">
+                <div class="cpro-cta-card" style="background:rgba(255,255,255,0.2);">
+                    <h3 class="cpro-cta-card__title">聯絡我們</h3>
+                    <p class="cpro-cta-card__text">歡迎來信洽談合作或瞭解更多資訊</p>
+                    <a href="{% url 'website:contact' %}" class="cpro-btn cpro-btn--sun" style="font-size:0.88rem;padding:10px 22px;">
+                        聯絡我們
+                        <span class="material-icons-round" style="font-size:16px;">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 anim-fade-up anim-delay-3">
+                <div class="cpro-cta-card">
+                    <h3 class="cpro-cta-card__title">支持協會</h3>
+                    <p class="cpro-cta-card__text">您的支持是我們前進最大的動力</p>
+                    <a href="{% url 'website:contact' %}" class="cpro-btn cpro-btn--sun" style="font-size:0.88rem;padding:10px 22px;">
+                        了解更多
+                        <span class="material-icons-round" style="font-size:16px;">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ event.title }} — 台灣兒童資訊教育協會{% endblock %}
+
+{% block content %}
+
+<div class="cpro-page-header">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="d-flex justify-content-center mb-3" style="gap:8px;">
+            <span class="cpro-tag {% if event.event_type %}cpro-tag--{{ event.event_type.color }}{% else %}cpro-tag--mint{% endif %}">
+                {{ event.event_type.name|default:"未分類" }}
+            </span>
+            <span class="cpro-tag {% if event.status == 'upcoming' %}cpro-tag--coral{% elif event.status == 'ongoing' %}cpro-tag--mint{% else %}cpro-tag--lavender{% endif %}">
+                {{ event.get_status_display }}
+            </span>
+        </div>
+        <h1 class="cpro-page-header__title">{{ event.title }}</h1>
+        <p class="cpro-page-header__desc">
+            <span class="material-icons-round" style="font-size:18px;vertical-align:middle;">calendar_today</span>
+            {{ event.date_start|date:"Y 年 m 月 d 日" }}
+            {% if event.date_end %} – {{ event.date_end|date:"Y 年 m 月 d 日" }}{% endif %}
+            {% if event.location %}
+            <br>
+            <span class="material-icons-round" style="font-size:18px;vertical-align:middle;">location_on</span>
+            {{ event.location }}
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<section class="cpro-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 anim-fade-up">
+                {% if event.image %}
+                <img src="{{ event.image.url }}" alt="{{ event.title }}" class="cpro-about-img mb-4" style="width:100%;max-height:400px;object-fit:cover;">
+                {% endif %}
+
+                <div style="font-size:1.05rem;line-height:1.9;color:var(--ink-light);">
+                    {{ event.content|linebreaksbr }}
+                </div>
+
+                {% if event.external_url %}
+                <div class="text-center mt-5">
+                    <a href="{{ event.external_url }}" target="_blank" rel="noopener" class="cpro-btn cpro-btn--coral pulse-attention">
+                        <span class="material-icons-round">open_in_new</span>
+                        {{ event.button_text }}
+                    </a>
+                </div>
+                {% endif %}
+
+                <div class="text-center mt-5">
+                    <a href="{% url 'website:events' %}" class="cpro-btn cpro-btn--secondary">
+                        <span class="material-icons-round">arrow_back</span>
+                        返回活動列表
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

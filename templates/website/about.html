@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}關於協會 — 台灣兒童資訊教育協會{% endblock %}
+
+{% block meta_description %}
+    {% if about %}{{ about.summary }}{% else %}深入了解台灣兒童資訊教育協會的理念與願景，我們致力於推動國內兒童程式教育的普及與發展。{% endif %}
+{% endblock %}
+
+{% block og_title %}關於協會 — 台灣兒童資訊教育協會{% endblock %}
+{% block og_description %}{% if about %}{{ about.summary }}{% else %}深入了解台灣兒童資訊教育協會的理念與願景，我們致力於推動國內兒童程式教育的普及與發展。{% endif %}{% endblock %}
+
+{% block og_image %}
+    {% if about and about.image %}
+        {{ request.scheme }}://{{ request.get_host }}{{ about.image.url }}
+    {% else %}
+        {{ block.super }}
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="cpro-page-header">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <h1 class="cpro-page-header__title">關於協會</h1>
+        <p class="cpro-page-header__desc">深入了解台灣兒童資訊教育協會的理念與願景</p>
+    </div>
+</div>
+
+<!-- 協會介紹 -->
+<section class="cpro-section">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 anim-fade-up">
+                <h2 class="cpro-section__title">協會介紹</h2>
+                <div style="font-size:1.05rem;line-height:1.9;color:var(--ink-light);margin-top:16px;">
+                    {% if about %}
+                        {{ about.full_content|default:about.summary|linebreaksbr }}
+                    {% else %}
+                        <p>台灣兒童資訊教育協會致力於推動國內兒童程式教育的普及與發展。我們相信每個孩子都應該擁有接觸科技與程式的機會，透過系統化的師資培訓、精心設計的競賽活動，以及與學校和業界的密切合作，建構一個完善的兒童資訊教育生態系統。</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center anim-fade-up anim-delay-2">
+                {% if about and about.image %}
+                    <img src="{{ about.image.url }}" alt="關於協會" class="cpro-about-img">
+                {% else %}
+                    <img src="https://picsum.photos/seed/codepro-about2/500/350" alt="關於協會" class="cpro-about-img">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 成立背景 -->
+{% if about and about.background %}
+<section class="cpro-section cpro-section--alt">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 anim-fade-up">
+                <h2 class="cpro-section__title">成立背景</h2>
+                <div style="font-size:1.02rem;line-height:1.9;color:var(--ink-light);margin-top:16px;">
+                    {{ about.background|linebreaksbr }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- 願景與使命 -->
+<section class="cpro-section {% if not about or not about.background %}cpro-section--alt{% endif %}">
+    {% include 'partials/_shapes.html' %}
+    <div class="container">
+        <div class="text-center mb-5 anim-fade-up">
+            <h2 class="cpro-section__title" style="display:inline-block;">願景與使命</h2>
+        </div>
+        <div class="cpro-vm-grid">
+            <!-- 卡片 1：願景 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">願景 Vision</h3>
+                    <p class="vm-grid-card__text">成為台灣兒童資訊教育的領航者，讓所有孩子都能透過程式探索無限可能。</p>
+                </div>
+            </div>
+            
+            <!-- 卡片 2：使命 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">使命 Mission</h3>
+                    <p class="vm-grid-card__text">建構完善體系，推動兒童資訊教育普及化，並主動縮短城鄉間的巨大數位落差。</p>
+                </div>
+            </div>
+
+            <!-- 卡片 3：核心價值 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">核心價值 Core</h3>
+                    <p class="vm-grid-card__text">我們強調啟發創造力與實做體驗，而非死背語法，激發孩子主動解決問題。</p>
+                </div>
+            </div>
+
+            <!-- 卡片 4：未來展望 -->
+            <div class="vm-grid-card">
+                <div class="vm-grid-card__bg" style="background-image: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=800&fit=crop');"></div>
+                <div class="vm-grid-card__overlay"></div>
+                <div class="vm-grid-card__content">
+                    <h3 class="vm-grid-card__title">未來展望 Future</h3>
+                    <p class="vm-grid-card__text">串連全台學校與科技相關產業，打造共學、共享的兒童程式交流開源社群。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心價值 -->
+{% if about and about.core_values %}
+<section class="cpro-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 anim-fade-up">
+                <h2 class="cpro-section__title">核心價值</h2>
+                <div style="font-size:1.02rem;line-height:1.9;color:var(--ink-light);margin-top:16px;">
+                    {{ about.core_values|linebreaksbr }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- 組織架構 -->
+{% if about and about.organization %}
+<section class="cpro-section cpro-section--alt">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 anim-fade-up">
+                <h2 class="cpro-section__title">組織架構</h2>
+                <div style="font-size:1.02rem;line-height:1.9;color:var(--ink-light);margin-top:16px;">
+                    {{ about.organization|linebreaksbr }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
