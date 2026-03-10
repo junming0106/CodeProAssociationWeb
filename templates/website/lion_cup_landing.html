@@ -68,12 +68,7 @@
                     <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_學生.webp" alt="參賽學生示意" class="lion-object__image">
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="lion-section lion-section--light" id="group">
-        <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_底圖2.webp" alt="" class="lion-section__shape lion-section__shape--group" aria-hidden="true">
-        <div class="container">
+            <div class="lion-object__divider" aria-hidden="true"></div>
             <h2 class="lion-section__title"><span>GROUP</span> 參賽組別</h2>
             <div class="lion-group-grid">
                 <article class="lion-group-card">
@@ -81,8 +76,8 @@
                     <h3>能力組</h3>
                     <p>競賽時間：60 分鐘</p>
                     <div class="lion-group-card__actions">
-                        <a href="#signup-form" class="lion-btn lion-btn--dark js-group-btn" data-group="ability">查看範例題目</a>
-                        <a href="#signup-form" class="lion-btn lion-btn--ghost js-group-btn" data-group="ability">查看評分標準</a>
+                        <a href="#signup-form" class="lion-btn lion-btn--dark js-group-btn" data-group="ability"><span class="lion-btn__icon" aria-hidden="true"></span><span class="lion-btn__label">查看範例題目</span></a>
+                        <a href="#signup-form" class="lion-btn lion-btn--ghost js-group-btn" data-group="ability"><span class="lion-btn__icon" aria-hidden="true"></span><span class="lion-btn__label">查看評分標準</span></a>
                     </div>
                 </article>
                 <article class="lion-group-card">
@@ -90,8 +85,8 @@
                     <h3>遊戲組</h3>
                     <p>競賽時間：120 分鐘</p>
                     <div class="lion-group-card__actions">
-                        <a href="#signup-form" class="lion-btn lion-btn--dark js-group-btn" data-group="game">查看範例題目</a>
-                        <a href="#signup-form" class="lion-btn lion-btn--ghost js-group-btn" data-group="game">查看評分標準</a>
+                        <a href="#signup-form" class="lion-btn lion-btn--dark js-group-btn" data-group="game"><span class="lion-btn__icon" aria-hidden="true"></span><span class="lion-btn__label">查看範例題目</span></a>
+                        <a href="#signup-form" class="lion-btn lion-btn--ghost js-group-btn" data-group="game"><span class="lion-btn__icon" aria-hidden="true"></span><span class="lion-btn__label">查看評分標準</span></a>
                     </div>
                 </article>
                 <article class="lion-group-card">
@@ -99,15 +94,15 @@
                     <h3>動畫組</h3>
                     <p>競賽時間：120 分鐘</p>
                     <div class="lion-group-card__actions">
-                        <a href="#signup-form" class="lion-btn lion-btn--dark js-group-btn" data-group="animation">查看範例題目</a>
-                        <a href="#signup-form" class="lion-btn lion-btn--ghost js-group-btn" data-group="animation">查看評分標準</a>
+                        <a href="#signup-form" class="lion-btn lion-btn--dark js-group-btn" data-group="animation"><span class="lion-btn__icon" aria-hidden="true"></span><span class="lion-btn__label">查看範例題目</span></a>
+                        <a href="#signup-form" class="lion-btn lion-btn--ghost js-group-btn" data-group="animation"><span class="lion-btn__icon" aria-hidden="true"></span><span class="lion-btn__label">查看評分標準</span></a>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <section class="lion-section lion-section--dark" id="place">
+    <section class="lion-section lion-section--white" id="place">
         <div class="container lion-center">
             <h2 class="lion-section__title"><span>PLACE</span> 參賽地點</h2>
             <p>國立中央大學綜合教學大樓 7 樓 723 電腦教室</p>
@@ -115,26 +110,29 @@
     </section>
 
     <section class="lion-section lion-section--light" id="timeline">
-        <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_底圖2.webp" alt="" class="lion-section__shape lion-section__shape--timeline" aria-hidden="true">
         <div class="container">
             <h2 class="lion-section__title"><span>TIME</span> 參賽時程</h2>
             <div class="lion-timeline">
-                <div class="lion-timeline__item">
+                <article class="lion-timeline__item">
                     <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_報名時間.webp" alt="" class="lion-timeline__icon" aria-hidden="true">
-                    <div><strong>報名時間</strong><span>2026/04/30 - 2026/11/30</span></div>
-                </div>
-                <div class="lion-timeline__item">
+                    <strong class="lion-timeline__label">報名時間</strong>
+                    <span class="lion-timeline__date">2026/04/30<br>-11/30</span>
+                </article>
+                <article class="lion-timeline__item">
                     <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_模擬工作坊.webp" alt="" class="lion-timeline__icon" aria-hidden="true">
-                    <div><strong>賽前模擬工作坊</strong><span>2026/12/10</span></div>
-                </div>
-                <div class="lion-timeline__item">
+                    <strong class="lion-timeline__label">賽前模擬工作坊</strong>
+                    <span class="lion-timeline__date">2026/12/10</span>
+                </article>
+                <article class="lion-timeline__item">
                     <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_正式競賽.webp" alt="" class="lion-timeline__icon" aria-hidden="true">
-                    <div><strong>正式競賽</strong><span>2026/12/11</span></div>
-                </div>
-                <div class="lion-timeline__item">
+                    <strong class="lion-timeline__label">正式競賽</strong>
+                    <span class="lion-timeline__date">2026/12/11</span>
+                </article>
+                <article class="lion-timeline__item">
                     <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_競賽頒獎.webp" alt="" class="lion-timeline__icon" aria-hidden="true">
-                    <div><strong>競賽頒獎</strong><span>2026/12/31</span></div>
-                </div>
+                    <strong class="lion-timeline__label">競賽頒獎</strong>
+                    <span class="lion-timeline__date">2026/12/31</span>
+                </article>
             </div>
         </div>
     </section>
@@ -144,22 +142,34 @@
             <h2 class="lion-section__title"><span>WORKSHOP</span> 賽前模擬工作坊</h2>
             <div class="lion-workshop-grid">
                 <article class="lion-workshop-card">
-                    <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_照片2.webp" alt="賽前模擬工作坊" class="lion-workshop-card__image">
-                    <h3>考前模擬訓練</h3>
-                    <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_模擬工作坊logo1.webp" alt="" class="lion-workshop-card__logo" aria-hidden="true">
-                    <p>熟悉 Codebrainy AI 系統與實戰流程，透過模擬試題強化應試信心。</p>
+                    <div class="lion-workshop-card__media">
+                        <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_照片2.webp" alt="賽前模擬工作坊" class="lion-workshop-card__image">
+                    </div>
+                    <div class="lion-workshop-card__body">
+                        <div class="lion-workshop-card__heading">
+                            <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_模擬工作坊logo1.webp" alt="" class="lion-workshop-card__logo" aria-hidden="true">
+                            <h3>考前模擬訓練</h3>
+                        </div>
+                        <p>熟悉 Codebarainy AI 系統<br>與實戰演練，透過模擬試題，<br>強化應試信心，</p>
+                    </div>
                 </article>
-                <article class="lion-workshop-card">
-                    <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/分析報告.webp" alt="能力落點分析報告" class="lion-workshop-card__image">
-                    <h3>能力落點分析</h3>
-                    <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_模擬工作坊logo2.webp" alt="" class="lion-workshop-card__logo" aria-hidden="true">
-                    <p>完成測驗或作品後，提供可追蹤的分析報告與建議方向。</p>
+                <article class="lion-workshop-card lion-workshop-card--reverse">
+                    <div class="lion-workshop-card__media">
+                        <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/分析報告.webp" alt="能力落點分析報告" class="lion-workshop-card__image">
+                    </div>
+                    <div class="lion-workshop-card__body">
+                        <div class="lion-workshop-card__heading">
+                            <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_模擬工作坊logo2.webp" alt="" class="lion-workshop-card__logo" aria-hidden="true">
+                            <h3>能力落點分析</h3>
+                        </div>
+                        <p>完成測驗或作品後，<br>將產出報告，孩子哪一<br>部分的觀念還需加強，<br>以及提供建議。</p>
+                    </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <section class="lion-section lion-section--dark" id="cost">
+    <section class="lion-section lion-section--white" id="cost">
         <div class="container">
             <h2 class="lion-section__title"><span>COST</span> 參賽費用</h2>
             <div class="lion-cost-grid">
@@ -169,12 +179,12 @@
             </div>
             <p class="lion-cost-note">
                 <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_打勾符號.webp" alt="" aria-hidden="true">
-                贈送賽前模擬工作坊與能力落點分析報告。
+                報名即贈：賽前模擬工作坊與能力落點分析報告。
             </p>
         </div>
     </section>
 
-    <section class="lion-section lion-section--dark" id="record">
+    <section class="lion-section lion-section--white" id="record">
         <div class="container">
             <h2 class="lion-section__title"><span>RECORD</span> 大獅盃競賽花絮</h2>
             <div class="lion-video-placeholder" aria-label="影片區塊">
@@ -186,7 +196,7 @@
         </div>
     </section>
 
-    <section class="lion-section lion-section--dark lion-section--form" id="signup-form">
+    <section class="lion-section lion-section--white lion-section--form" id="signup-form">
         <div class="container">
             <h2 class="lion-section__title"><span>FORM</span> 給孩子展現自信的舞台！</h2>
             <p class="lion-form__hint">報名只到 11/20，歡迎填表了解更多比賽資訊</p>
@@ -233,18 +243,11 @@
                         {{ form.parent_email.errors }}
                     </div>
                 </div>
-                <button type="submit" class="lion-btn lion-btn--primary lion-form__submit">立即報名</button>
+                <button type="submit" class="lion-btn lion-btn--primary lion-form__submit">
+                    <span class="lion-btn__icon" aria-hidden="true"></span>
+                    <span class="lion-btn__label">立即報名</span>
+                </button>
             </form>
-            <div class="lion-form-footer">
-                <img src="{{ MEDIA_PREFIX }}大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_酷博logo.webp" alt="Codebrainy AI" class="lion-form-footer__logo">
-                <div class="lion-form-footer__text">
-                    <strong>Codebrainy AI</strong>
-                    <ul>
-                        <li>2024 年獲選陽明交大技術創新推薦</li>
-                        <li>世界第一套基於生成式AI技術為主研發兒童邏輯思維學習平台</li>
-                    </ul>
-                </div>
-            </div>
         </div>
     </section>
 </div>

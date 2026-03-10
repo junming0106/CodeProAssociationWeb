@@ -2,15 +2,22 @@
     --lion-nav-offset: 60px;
     --lion-mint: #49beb2;
     --lion-mint-light: #dceae6;
+    --lion-mint-pale: #cae9ea;
     --lion-ink: #17353f;
     --lion-dark: #06090d;
     --lion-accent: #c6d66e;
     --lion-card: #f5f8f7;
+    --lion-white: #ffffff;
     --lion-radius: 22px;
     --lion-shadow: 0 14px 34px rgba(6, 9, 13, 0.14);
     background: var(--lion-dark);
     color: #ecf8f3;
+    font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
     padding-top: var(--lion-nav-offset);
+}
+
+.lion-cup-page :is(h1, h2, h3, h4, h5, h6, p, a, span, strong, li, label, button, input, select, textarea) {
+    font-family: inherit;
 }
 
 .lion-cup-page .container {
@@ -29,7 +36,7 @@
 
 .section__title,
 .lion-section__title {
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-size: clamp(2.3rem, 4.6vw, 3.5rem);
     font-weight: 900;
     color: #ffffff;
     margin-bottom: 24px;
@@ -190,7 +197,7 @@
 }
 
 .lion-section--light {
-    background: var(--lion-mint);
+    background: var(--lion-white);
     color: var(--lion-ink);
 }
 
@@ -198,13 +205,18 @@
     color: var(--lion-ink);
 }
 
-.lion-section--dark {
-    background: var(--lion-dark);
+.lion-section--white {
+    background: var(--lion-white);
+    color: var(--lion-ink);
+}
+
+.lion-section--white .lion-section__title {
+    color: var(--lion-ink);
 }
 
 .lion-section__subtitle {
     text-align: center;
-    font-size: 1.15rem;
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
     font-weight: 600;
     color: inherit;
     margin: -12px auto 28px;
@@ -214,7 +226,7 @@
 .lion-section__lead {
     text-align: center;
     max-width: 900px;
-    font-size: 1.1rem;
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
     line-height: 1.7;
     margin: 0 auto 6px;
 }
@@ -251,11 +263,16 @@
     z-index: 1;
 }
 
+#introduction {
+    overflow: visible;
+    z-index: 2;
+}
+
 .lion-intro__mascot {
     position: absolute;
-    right: 6%;
-    bottom: -40px;
-    width: clamp(120px, 14vw, 200px);
+    right: 5%;
+    bottom: -200px;
+    width: clamp(230px, 24vw, 380px);
     z-index: 3;
     pointer-events: none;
 }
@@ -269,7 +286,7 @@
     display: grid;
     gap: 24px;
     box-shadow: var(--lion-shadow);
-    max-width: 70%;
+    max-width: 90%;
     margin: 0 auto;
     overflow: visible;
 }
@@ -354,17 +371,21 @@
     display: grid;
     gap: 28px;
     align-items: center;
+    margin-bottom: clamp(52px, 6vw, 86px);
 }
 
 .lion-object__grid h3 {
-    font-size: 1.35rem;
+    display: inline-block;
+    font-size: clamp(1.8rem, 2.2vw, 2.2rem);
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+    padding: 2px 10px 4px;
+    background: var(--lion-accent);
     color: var(--lion-ink);
 }
 
 .lion-object__grid p {
-    font-size: 1.05rem;
+    font-size: clamp(1.3rem, 1.75vw, 1.6rem);
     line-height: 1.6;
     color: #3a5a5e;
     margin-bottom: 20px;
@@ -376,7 +397,15 @@
     min-height: 260px;
     object-fit: cover;
     border-radius: var(--lion-radius);
+    border: #1d5d63 2px solid;
     box-shadow: 0 10px 22px rgba(23, 53, 63, 0.12);
+}
+
+.lion-object__divider {
+    width: calc(100% - 56px);
+    margin: 0 auto clamp(34px, 4vw, 52px);
+    border-top: 7px dotted #1d5d63;
+    opacity: 0.9;
 }
 
 .lion-section__shape {
@@ -384,7 +413,6 @@
     left: 0;
     width: 100%;
     pointer-events: none;
-    opacity: 0.9;
     z-index: 0;
 }
 
@@ -410,6 +438,10 @@
     --lion-shape-connector-gap: 34px;
 }
 
+#group {
+    background: var(--lion-mint-pale);
+}
+
 #object::before,
 #group::before,
 #timeline::before {
@@ -428,15 +460,16 @@
 }
 
 #group::before {
-    background: var(--lion-mint-light);
+    background: var(--lion-mint);
 }
 
 #timeline::before {
-    background: var(--lion-dark);
+    background: var(--lion-white);
 }
 
 #object .lion-section__shape--top {
-    top: -60px;
+    top: -20px;
+    height: 100%;
     width: 100%;
     left: 0;
 }
@@ -446,51 +479,147 @@
     opacity: 0.98;
 }
 
-#timeline .lion-section__shape--timeline {
-    top: -185px;
+#object {
+    background: linear-gradient(to bottom,
+            var(--lion-mint) 0,
+            var(--lion-mint) clamp(170px, 18vw, 250px),
+            var(--lion-white) clamp(170px, 18vw, 250px),
+            var(--lion-white) 100%);
+    overflow: visible;
+    padding-bottom: clamp(112px, 12vw, 168px);
 }
 
-#object {
-    overflow: visible;
+#object .lion-object {
+    padding-top: clamp(12px, 2vw, 24px);
+}
+
+#object .lion-section__subtitle {
+    display: block;
+    width: fit-content;
+    padding: 4px 12px 6px;
+    background: var(--lion-accent);
+    color: var(--lion-ink);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: clamp(36px, 4vw, 54px);
+    opacity: 1;
+}
+
+#timeline {
+    background:
+        url('/media/大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_底圖2.webp') top center / 100% auto no-repeat,
+        var(--lion-white);
+    padding-top: clamp(118px, 14vw, 150px);
+}
+
+#group .container {
+    position: relative;
+    padding-top: 88px;
+}
+
+#group .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    border-top: 7px dotted #1d5d63;
+    opacity: 0.9;
 }
 
 .lion-group-grid {
     display: grid;
-    gap: 18px;
+    gap: 34px;
+    margin-top: 34px;
+    align-items: start;
 }
 
 .lion-group-card {
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(23, 53, 63, 0.08);
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 8px 18px rgba(23, 53, 63, 0.08);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 12px 18px 0;
+    box-shadow: none;
     text-align: center;
 }
 
 .lion-group-card__icon {
-    width: 82px;
-    height: 82px;
+    width: clamp(150px, 16vw, 220px);
+    height: clamp(150px, 16vw, 220px);
     object-fit: contain;
+    margin: 0 auto 20px;
 }
 
 .lion-group-card h3 {
-    font-size: 1.3rem;
+    display: inline-block;
+    font-size: clamp(2rem, 3.2vw, 3rem);
     font-weight: 800;
-    margin: 10px 0 6px;
+    line-height: 1.05;
+    color: #1b555b;
+    margin: 0 0 28px;
+    padding: 0 10px;
+    background: linear-gradient(transparent 58%, var(--lion-accent) 58%);
 }
 
 .lion-group-card p {
-    font-size: 1rem;
-    color: #3a5a5e;
-    margin-bottom: 4px;
+    font-size: clamp(1.7rem, 2vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: #1b555b;
+    margin: 0 0 28px;
+    white-space: nowrap;
 }
 
 .lion-group-card__actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 0;
+}
+
+.lion-group-card__actions .lion-btn {
+    width: min(100%, 286px);
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 14px 28px 14px 18px;
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    font-weight: 800;
+    line-height: 1.2;
+    box-shadow: 0 10px 20px rgba(25, 71, 76, 0.14);
+}
+
+.lion-group-card__actions .lion-btn__icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    background:
+        url('/media/大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_按鈕符號.webp') center / 36px 36px no-repeat;
+}
+
+.lion-group-card__actions .lion-btn__label {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+.lion-group-card__actions .lion-btn--dark {
+    background: #1d5d63;
+    color: #ffffff;
+}
+
+.lion-group-card__actions .lion-btn--dark:hover {
+    background: #174b50;
+}
+
+.lion-group-card__actions .lion-btn--ghost {
+    background: #47c6bc;
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.lion-group-card__actions .lion-btn--ghost:hover {
+    background: #39b6ad;
+    color: #ffffff;
 }
 
 .lion-center {
@@ -500,128 +629,205 @@
 .lion-center p {
     margin: 0;
     color: #d9e7e1;
-    font-size: 1.2rem;
+    font-size: clamp(1.5rem, 2vw, 2rem);
     font-weight: 600;
     line-height: 1.6;
 }
 
+#place .lion-center p {
+    color: var(--lion-ink);
+}
+
 .lion-timeline {
     display: grid;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 44px;
 }
 
 .lion-timeline__item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: #fff;
-    border-radius: 14px;
-    padding: 16px 18px;
-    border-left: 6px solid #2d8f85;
-    box-shadow: 0 6px 14px rgba(23, 53, 63, 0.08);
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+    gap: 18px;
+    min-height: 100%;
 }
 
 .lion-timeline__icon {
-    width: 58px;
-    height: 58px;
+    width: clamp(132px, 14vw, 180px);
+    height: clamp(132px, 14vw, 180px);
     object-fit: contain;
-    flex: 0 0 auto;
 }
 
-.lion-timeline__item strong {
-    display: block;
-    font-size: 1.1rem;
+.lion-timeline__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 10px 28px;
+    border-radius: 999px;
+    background: #1d5d63;
+    box-shadow: 0 6px 12px rgba(29, 93, 99, 0.18);
+    font-size: clamp(1.05rem, 1.7vw, 1.55rem);
     font-weight: 800;
-    color: var(--lion-ink);
-    margin-bottom: 2px;
+    color: #ffffff;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
-.lion-timeline__item span {
-    font-size: 0.95rem;
-    color: #2f515c;
+.lion-timeline__date {
+    font-size: clamp(1.1rem, 2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: #101418;
+}
+
+.lion-timeline__item::after {
+    display: none;
+    content: "";
+    position: absolute;
+    top: 52px;
+    right: -25px;
+    width: 30px;
+    height: 30px;
+    background: var(--lion-mint);
+    clip-path: polygon(0 20%, 0 80%, 100% 50%);
+    filter: drop-shadow(0 4px 8px rgba(29, 93, 99, 0.12));
+}
+
+.lion-timeline__item:last-child::after {
+    display: none;
 }
 
 .lion-workshop-grid,
 .lion-cost-grid {
     display: grid;
-    gap: 16px;
+    gap: 22px;
 }
 
 .lion-workshop-card {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 16px;
-    padding: 20px;
+    display: grid;
+    gap: 26px;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+}
+
+.lion-workshop-card__media,
+.lion-workshop-card__body {
+    min-width: 0;
 }
 
 .lion-workshop-card__image {
     width: 100%;
-    border-radius: 14px;
-    margin-bottom: 12px;
+    border-radius: 30px;
     object-fit: cover;
+    display: block;
+    box-shadow: 0 10px 26px rgba(23, 53, 63, 0.18);
+}
+
+.lion-workshop-card__body {
+    color: #ffffff;
+}
+
+.lion-workshop-card__heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
 }
 
 .lion-workshop-card h3 {
-    color: #fff;
-    font-size: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--lion-ink);
+    font-size: clamp(1.9rem, 3vw, 2.85rem);
     font-weight: 800;
-    margin-bottom: 8px;
+    line-height: 1.08;
+    margin: 0;
+    padding: 4px 16px;
+    background: var(--lion-accent);
 }
 
 .lion-workshop-card p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    font-size: clamp(1.5rem, 2.1vw, 2.2rem);
+    line-height: 1.55;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.96);
 }
 
 .lion-workshop-card__logo {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
-    margin-bottom: 8px;
+    flex: 0 0 44px;
 }
 
 .lion-cost-grid article {
-    background: #efefd8;
+    background: transparent;
     color: var(--lion-ink);
-    border-radius: 14px;
-    padding: 18px;
+    border-radius: 0;
+    padding: 0;
     text-align: center;
+    overflow: hidden;
 }
 
 .lion-cost-grid h3 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 78px;
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    background: #53aab6;
+    color: #ffffff;
+    font-size: clamp(1.6rem, 2.2vw, 2.25rem);
+    font-weight: 800;
 }
 
 .lion-cost-grid p {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    min-height: 96px;
     margin: 0;
-    font-size: 1.6rem;
+    padding: 16px 20px;
+    background: #ece1bf;
+    font-size: clamp(2.1rem, 3vw, 3rem);
     font-weight: 900;
-    color: var(--lion-ink);
+    color: #3faab5;
+    gap: 8px;
 }
 
 .lion-cost-note {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
-    margin-top: 20px;
-    font-size: 1.05rem;
-    color: #d7e7df;
+    margin-top: 22px;
+    font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+    font-weight: 700;
+    color: var(--lion-ink);
 }
 
 .lion-cost-note img {
-    width: 28px;
-    height: 28px;
+    width: 42px;
+    height: 42px;
 }
 
 .lion-video-placeholder {
     border-radius: 20px;
-    border: 2px dashed rgba(198, 214, 110, 0.45);
+    border: 2px solid rgba(73, 190, 178, 0.22);
     min-height: 280px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.05);
+    background: #eef7f4;
+    box-shadow: 0 12px 28px rgba(23, 53, 63, 0.08);
 }
 
 .lion-video-placeholder img {
@@ -650,13 +856,14 @@
 }
 
 .lion-form__hint {
-    color: #e4f3ed;
-    font-size: 1.05rem;
+    color: var(--lion-ink);
+    font-size: 1.15rem;
+    text-align: center;
     margin-bottom: 18px;
 }
 
 .lion-section--form .lion-section__title {
-    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-size: clamp(2.3rem, 4.6vw, 3.5rem);
 }
 
 .lion-alert-wrap {
@@ -681,10 +888,11 @@
 }
 
 .lion-form {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #f7fbfa;
+    border: 1px solid rgba(73, 190, 178, 0.22);
     border-radius: 20px;
     padding: 20px;
+    box-shadow: 0 14px 30px rgba(23, 53, 63, 0.08);
 }
 
 .lion-form__grid {
@@ -697,15 +905,15 @@
     margin-bottom: 6px;
     font-size: 0.95rem;
     font-weight: 600;
-    color: #eff8f3;
+    color: var(--lion-ink);
 }
 
 .lion-form__input {
     width: 100%;
     border-radius: 999px;
-    border: 2px solid rgba(99, 181, 166, 0.95);
-    background: rgba(8, 14, 18, 0.78);
-    color: #f2faf7;
+    border: 2px solid rgba(99, 181, 166, 0.45);
+    background: #ffffff;
+    color: var(--lion-ink);
     padding: 10px 14px;
     outline: none;
 }
@@ -725,8 +933,23 @@
     list-style: none;
     margin: 6px 0 0;
     padding: 0;
-    color: #ffbab1;
+    color: #b94747;
     font-size: 0.9rem;
+}
+
+#record .container {
+    position: relative;
+    padding-top: 66px;
+}
+
+#record .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    border-top: 7px dotted #1d5d63;
+    opacity: 0.9;
 }
 
 .lion-btn {
@@ -777,39 +1000,38 @@
 }
 
 .lion-form__submit {
-    margin-top: 14px;
-    min-width: 180px;
-}
-
-.lion-form-footer {
+    margin: 24px auto 0;
+    width: fit-content;
+    min-width: min(100%, 320px);
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-top: 28px;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 12px 34px 12px 18px;
+    background: var(--lion-mint);
+    color: #ffffff;
+    font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 12px 24px rgba(51, 160, 152, 0.2);
 }
 
-.lion-form-footer__logo {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-    flex: 0 0 auto;
+.lion-form__submit:hover {
+    background: #44b7ac;
+    color: #ffffff;
 }
 
-.lion-form-footer__text strong {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 1.05rem;
+.lion-form__submit .lion-btn__icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    background:
+        url('/media/大獅盃LandingPage 分頁Layout圖/大獅盃素材/大獅盃_按鈕符號.webp') center / 36px 36px no-repeat;
 }
 
-.lion-form-footer__text ul {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 0.9rem;
-    color: #c8ddd4;
+.lion-form__submit .lion-btn__label {
+    line-height: 1;
 }
 
 @media (min-width: 768px) {
@@ -833,12 +1055,35 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .lion-workshop-grid {
+        gap: 36px;
+    }
+
+    .lion-workshop-card {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .lion-workshop-card--reverse .lion-workshop-card__media {
+        order: 2;
+    }
+
+    .lion-workshop-card--reverse .lion-workshop-card__body {
+        order: 1;
+    }
+
     .lion-cost-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .lion-timeline {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .lion-timeline__item::after {
+        display: block;
     }
 
     .lion-form__grid {
@@ -869,6 +1114,20 @@
 }
 
 @media (max-width: 767px) {
+    #group .container {
+        padding-top: 58px;
+    }
+
+    #group .container::before {
+        left: 20px;
+        right: 20px;
+        border-top-width: 5px;
+    }
+
+    .lion-section__title {
+        font-size: clamp(2rem, 8vw, 2.9rem);
+    }
+
     .lion-hero {
         padding-top: 14px;
         min-height: auto;
@@ -937,9 +1196,62 @@
     }
 
     .lion-intro__mascot {
-        width: 90px;
+        width: 150px;
         right: 4%;
-        bottom: -24px;
+        bottom: -52px;
+        padding: 8px;
+        border-width: 3px;
+        border-radius: 24px;
+    }
+
+    .lion-group-grid {
+        gap: 24px;
+    }
+
+    .lion-object__grid {
+        margin-bottom: 42px;
+    }
+
+    .lion-object__divider {
+        width: calc(100% - 40px);
+        margin-bottom: 28px;
+        border-top-width: 5px;
+    }
+
+    .lion-group-card {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .lion-group-card__icon {
+        width: 132px;
+        height: 132px;
+        margin-bottom: 16px;
+    }
+
+    .lion-group-card h3 {
+        font-size: 2.05rem;
+        margin-bottom: 20px;
+    }
+
+    .lion-group-card p {
+        font-size: 1.45rem;
+        margin-bottom: 20px;
+        white-space: normal;
+    }
+
+    .lion-group-card__actions .lion-btn {
+        width: min(100%, 300px);
+        gap: 12px;
+        padding: 13px 22px 13px 16px;
+        font-size: 1.05rem;
+    }
+
+    .lion-group-card__actions .lion-btn__icon {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+        background-size: 20px 20px;
     }
 
     #object,
@@ -960,8 +1272,60 @@
         top: -82px;
     }
 
+    #timeline {
+        background-size: 180% auto;
+        padding-top: 96px;
+    }
+
+    .lion-timeline {
+        gap: 22px;
+        margin-top: 36px;
+    }
+
+    .lion-timeline__item {
+        gap: 14px;
+    }
+
+    .lion-timeline__label {
+        min-height: 54px;
+        padding: 10px 22px;
+        white-space: normal;
+    }
+
+    .lion-timeline__date {
+        font-size: 1.5rem;
+    }
+
+    .lion-timeline__item::after {
+        display: none;
+    }
+
     .lion-workshop-card__image {
         aspect-ratio: 16 / 10;
+    }
+
+    .lion-workshop-card {
+        gap: 18px;
+    }
+
+    .lion-workshop-card__heading {
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .lion-workshop-card__logo {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .lion-workshop-card h3 {
+        font-size: 1.95rem;
+        padding: 3px 10px;
+    }
+
+    .lion-workshop-card p {
+        font-size: 1.35rem;
     }
 }
 
